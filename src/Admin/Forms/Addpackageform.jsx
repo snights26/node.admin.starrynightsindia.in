@@ -35,12 +35,27 @@ function AddPackageForm({ mode = "add", data = {}, onSubmit }) {
     note: "",
     includes: "",
     excludes: "",
+    relatedPackageCodes: ["", "", "", ""],
     heroImages: [null, null, null, null],
     thumbnail: null
   };
 
   const [form, setForm] = useState(initialState);
   const [categories, setCategories] = useState([]);
+  const [packages, setPackages] = useState([]);
+  useEffect(() => {
+    const loadPackages = async () => {
+      try {
+        const items = await api.get("/packages");
+        setPackages(Array.isArray(items) ? items : []);
+      } catch (error) {
+        console.error("Failed to load related packages", error);
+        setPackages([]);
+      }
+    };
+  
+    loadPackages();
+  }, []);
   const [selectedParentCode, setSelectedParentCode] = useState("");
 
   useEffect(() => {
@@ -64,6 +79,7 @@ function AddPackageForm({ mode = "add", data = {}, onSubmit }) {
         ...initialState,
         ...data,
         id: data.packageCode || data.code || data.id || "",
+        relatedPackageCodes: [...(Array.isArray(data.relatedPackageCodes) ? data.relatedPackageCodes: []),"", "", "", ""].slice(0, 4),
         avgCost: data.avgCost || packageInfo.cost || "",
         pickup: data.pickup || packageInfo.pickup || "",
         bestTime: data.bestTime || data.bestTimeToVisit || packageInfo.bestTime || "",
@@ -233,7 +249,33 @@ function AddPackageForm({ mode = "add", data = {}, onSubmit }) {
     if (typeof img === "string") return resolveAssetUrl(img);
     return URL.createObjectURL(img);
   };
+  
+  const relatedPackageOptions = useMemo(() => {
+    return packages
+      .map((pkg) => ({
+        value: pkg.packageCode || pkg.code || pkg.id,
+        label: `${pkg.heroTitle || pkg.name || pkg.title} - ${
+          pkg.packageCode || pkg.code || pkg.id
+        }`
+      }))
+      .filter((option) =>
+        option.value &&
+        String(option.value).toLowerCase() !==
+          String(form.id).trim().toLowerCase()
+      );
+  }, [packages, form.id]);
+  const handleRelatedPackageChange = (index, option) => {
+  setForm((prev) => {
+    const updated = [...prev.relatedPackageCodes];
 
+    updated[index] = option?.value || "";
+
+    return {
+      ...prev,
+      relatedPackageCodes: updated
+    };
+  });
+};
   const handleSubmit = async () => {
     const categoryCodes = Array.from(new Set(Object.values(form.selectedCategories).flat()));
     const heroImages = await Promise.all(
@@ -260,6 +302,7 @@ function AddPackageForm({ mode = "add", data = {}, onSubmit }) {
       includes: form.includes,
       excludes: form.excludes,
       categoryCodes,
+      relatedPackageCodes: [...new Set(form.relatedPackageCodes.filter((code) => code && code.toLowerCase() !== form.id.trim().toLowerCase()))],
       heroImages,
       thumbnailUrl
     };
@@ -413,7 +456,86 @@ function AddPackageForm({ mode = "add", data = {}, onSubmit }) {
           />
         </div>
       </div>
+{/* RELATED PACKAGES */}
 
+<div className="form-section">
+
+  <h3>Related Packages</h3>
+
+  <p className="category-help">
+    Select up to 4 related packages.
+  </p>
+
+  <div className="grid-2">
+
+    {[0, 1, 2, 3].map((index) => {
+
+      const selectedCode =
+        form.relatedPackageCodes[index];
+
+      const availableOptions =
+        relatedPackageOptions.filter(
+          (option) =>
+            !form.relatedPackageCodes.some(
+              (code, slotIndex) =>
+                slotIndex !== index &&
+                String(code).toLowerCase() ===
+                String(option.value).toLowerCase()
+            )
+        );
+
+      return (
+
+        <div
+          key={index}
+          className="related-package-slot"
+        >
+
+          <label>
+            Related Package {index + 1}
+          </label>
+
+          <Select
+            options={availableOptions}
+
+            value={
+              selectedCode
+                ? relatedPackageOptions.find(
+                    (option) =>
+                      String(option.value).toLowerCase() ===
+                      String(selectedCode).toLowerCase()
+                  ) || {
+                    value: selectedCode,
+                    label: selectedCode
+                  }
+                : null
+            }
+
+            onChange={(option) =>
+              handleRelatedPackageChange(index, option)
+            }
+
+            placeholder={`Search Package ${index + 1}...`}
+
+            isSearchable
+            isClearable
+
+            classNamePrefix="react-select"
+
+            noOptionsMessage={() =>
+              "No packages available"
+            }
+          />
+
+        </div>
+
+      );
+
+    })}
+
+  </div>
+
+</div>
       <button className="submit-btn" onClick={handleSubmit}>
         {mode === "add" ? "Add Package" : "Update Package"}
       </button>
