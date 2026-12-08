@@ -26,14 +26,37 @@ function ScheduledBookings() {
 
     loadBookings();
   }, []);
-
+/*
   const formatDate = (date) => date.toLocaleDateString("en-CA");
 
   let filteredBookings = bookings;
 
   if (selectedDate) {
     filteredBookings = filteredBookings.filter((b) => b.date === formatDate(selectedDate));
+  }*/
+  const formatDate = (date) => {
+  if (!date) return "";
+
+  if (typeof date === "string") {
+    return date.split("T")[0];
   }
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+let filteredBookings = bookings;
+
+if (selectedDate) {
+  filteredBookings = filteredBookings.filter((b) => {
+    const bookingDate = b.date || b.pickupDate;
+
+    return formatDate(bookingDate) === formatDate(selectedDate);
+  });
+}
 
   if (searchBookings.trim() !== "") {
     const query = searchBookings.trim().toLowerCase();
@@ -42,8 +65,8 @@ function ScheduledBookings() {
         .some((value) => String(value || "").toLowerCase().includes(query))
     );
   }
-  const { page, pageCount, pageItems, setPage } = usePagination(filteredBookings, 5, searchBookings);
-
+  //const { page, pageCount, pageItems, setPage } = usePagination(filteredBookings, 5, searchBookings);
+const { page, pageCount, pageItems, setPage } = usePagination( filteredBookings, 5,`${searchBookings}-${formatDate(selectedDate)}`);
   return (
     <div className="schedule-container">
       <div className="schedule-table">
@@ -55,7 +78,7 @@ function ScheduledBookings() {
               Manage Bookings
             </button>
             <input
-              type="text"
+              //type="text"
               type="search"
               placeholder="Search bookings..."
               className="tour-search"
