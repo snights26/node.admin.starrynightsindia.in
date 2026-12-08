@@ -181,7 +181,7 @@ const removeFile = (index) => {
   const validateAccommodation = (accommodation, range = { pickup: pickupDateValue, drop: dropDateValue }) => {
     const activeRows = accommodation
       .map((row, index) => ({ ...row, index }))
-      .filter((row) => [row.city, row.checkin, row.checkout, row.hotel, row.contact]
+      .filter((row) => [row.city, row.checkin, row.checkout, row.hotel, row.contact,  row.meal, row.room]
         .some((value) => String(value || "").trim()));
 
     if (!activeRows.length) return "";
@@ -216,7 +216,7 @@ const removeFile = (index) => {
       return;
     }
     const previousCheckout = rows.at(-1)?.checkout || pickupDateValue;
-    const updated = [...rows, { city: "", checkin: previousCheckout, checkout: "", hotel: "", contact: "" }];
+    const updated = [...rows, { city: "", checkin: previousCheckout, checkout: "", hotel: "", contact: "",  meal: "", room: "" }];
     setRows(updated);
     setAccommodationError(validateAccommodation(updated));
   };
@@ -509,6 +509,8 @@ const removeFile = (index) => {
                   <th>Checkout</th>
                   <th>Hotel</th>
                   <th>Contact</th>
+                  <th>Meal Plan</th>
+                  <th>Rooms</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -521,11 +523,9 @@ const removeFile = (index) => {
                     <td><input type="date" value={r.checkout || ""} onChange={(e)=>handleRowChange(i,"checkout",e.target.value)} min={r.checkin || pickupDateValue} max={dropDateValue} disabled={!hasValidTravelRange}/></td>
                     <td><input value={r.hotel || ""} onChange={(e)=>handleRowChange(i,"hotel",e.target.value)}/></td>
                     <td><input value={r.contact || ""} onChange={(e)=>handleRowChange(i,"contact",e.target.value)}/></td>
-                    <td>
-                      <button type="button" className="sbf-remove-row" onClick={() => removeRow(i)}>
-                        Delete row
-                      </button>
-                    </td>
+                    <td><input type="text" placeholder="Meal Plan" value={r.meal || ""} onChange={(e) => handleRowChange(i, "meal", e.target.value)}/></td>
+                    <td><input type="text" placeholder="Rooms" value={r.room || ""} onChange={(e) => handleRowChange(i, "room", e.target.value)}/></td>
+                    <td><button type="button" className="sbf-remove-row" onClick={() => removeRow(i)}>Delete row</button></td>
                   </tr>
                 ))}
               </tbody>
