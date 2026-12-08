@@ -640,3 +640,36 @@
   }
 
 }
+
+/* ========================= */
+/* ACCOMMODATION TABLE FIX */
+/* ========================= */
+
+.sbf-card {
+  min-width: 0;
+}
+
+.sbf-table-wrapper table {
+  min-width: 1150px;
+}
+
+.sbf-table-wrapper th {
+  white-space: nowrap;
+}
+
+.sbf-table-wrapper td input {
+  min-width: 110px;
+}
+
+.sbf-table-wrapper td input[type="date"] {
+  min-width: 135px;
+}
+
+.sbf-table-wrapper td:nth-child(4) input {
+  min-width: 180px;
+}
+
+.sbf-table-wrapper td:nth-child(6) input,
+.sbf-table-wrapper td:nth-child(7) input {
+  min-width: 140px;
+}
