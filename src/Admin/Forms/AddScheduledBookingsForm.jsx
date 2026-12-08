@@ -523,7 +523,7 @@ const removeFile = (index) => {
                     <td><input type="date" value={r.checkout || ""} onChange={(e)=>handleRowChange(i,"checkout",e.target.value)} min={r.checkin || pickupDateValue} max={dropDateValue} disabled={!hasValidTravelRange}/></td>
                     <td><input value={r.hotel || ""} onChange={(e)=>handleRowChange(i,"hotel",e.target.value)}/></td>
                     <td><input value={r.contact || ""} onChange={(e)=>handleRowChange(i,"contact",e.target.value)}/></td>
-                    <td><selectvalue={r.meal || ""} onChange={(e) =>handleRowChange(i, "meal", e.target.value)}>
+                    <td><select value={r.meal || ""} onChange={(e) =>handleRowChange(i, "meal", e.target.value)}>
                         <option value="">Select Meal Plan</option>
                         <option value="MAPAI">MAPAI - Breakfast and Dinner</option>
                         <option value="APAI">APAI - Breakfast, Lunch and Dinner</option>
