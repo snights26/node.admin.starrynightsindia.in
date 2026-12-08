@@ -1,6 +1,6 @@
 export const THEME_SCHEDULE = {
-  dayStartHour: 6,
-  nightStartHour: 18,
+  dayStartHour: 0,
+  nightStartHour: 0,
 };
 
 const IST_TIME_ZONE = "Asia/Kolkata";
