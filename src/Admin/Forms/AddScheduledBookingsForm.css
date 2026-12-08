@@ -673,3 +673,25 @@
 .sbf-table-wrapper td:nth-child(7) input {
   min-width: 140px;
 }
+/* MEAL PLAN DROPDOWN */
+
+.sbf-table-wrapper select {
+  min-width: 250px;
+  height: 38px;
+  background: #111;
+  color: #f1f1f1;
+  border: 1px solid #1d1d1d;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.sbf-table-wrapper select:focus {
+  border-color: #e50914;
+  outline: none;
+}
+
+.sbf-table-wrapper select option {
+  background: #111;
+  color: #f1f1f1;
+}
