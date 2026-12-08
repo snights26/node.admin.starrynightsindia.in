@@ -279,3 +279,33 @@
     width: 100%;
   }
 }
+
+/* ========================= */
+/* RELATED PACKAGES */
+/* ========================= */
+
+.related-package-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.related-package-slot label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #bdbdbd;
+}
+
+.related-package-slot .react-select__control {
+  min-height: 42px;
+  cursor: pointer;
+}
+
+.related-package-slot .react-select__menu {
+  z-index: 20;
+}
+
+.related-package-slot .react-select__single-value {
+  font-size: 13px;
+}
