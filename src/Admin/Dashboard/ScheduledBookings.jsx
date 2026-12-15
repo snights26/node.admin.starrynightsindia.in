@@ -47,7 +47,7 @@ function ScheduledBookings() {
 
   return `${year}-${month}-${day}`;
 };
-
+/*
 let filteredBookings = bookings;
 
 if (selectedDate) {
@@ -64,7 +64,32 @@ if (selectedDate) {
       [booking.tourId, booking.id, booking.name, booking.packageName, booking.date, booking.pickupDate, booking.contact, booking.mobile, booking.status]
         .some((value) => String(value || "").toLowerCase().includes(query))
     );
-  }
+  }*/
+  let filteredBookings = [...bookings];
+
+// Date filter
+if (selectedDate) {
+  filteredBookings = filteredBookings.filter((b) => {
+    const bookingDate = b.date || b.pickupDate;
+    return formatDate(bookingDate) === formatDate(selectedDate);
+  });
+}
+
+// Search filter
+if (searchBookings.trim() !== "") {
+  const query = searchBookings.trim().toLowerCase();
+
+  filteredBookings = filteredBookings.filter((booking) =>[ booking.tourId,booking.id, booking.name, booking.packageName, booking.date, booking.pickupDate, booking.contact, booking.mobile, booking.status].some((value) => String(value || "").toLowerCase().includes(query) )); 
+}
+
+// Latest date first
+filteredBookings.sort((a, b) => {
+  const dateA = new Date(a.date || a.pickupDate);
+  const dateB = new Date(b.date || b.pickupDate);
+
+  return dateB - dateA;
+});
+  
   //const { page, pageCount, pageItems, setPage } = usePagination(filteredBookings, 5, searchBookings);
 const { page, pageCount, pageItems, setPage } = usePagination( filteredBookings, 5,`${searchBookings}-${formatDate(selectedDate)}`);
   return (
